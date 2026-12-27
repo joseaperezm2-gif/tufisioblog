@@ -28,7 +28,9 @@ Mientras averiguas qué ocurre, suele ser razonable reducir temporalmente los ag
 
 ## ¿Qué es la rizartrosis?
 
-La articulación de la base del pulgar permite orientar y apoyar el pulgar para sujetar objetos y hacer pinza. En la rizartrosis, esta articulación presenta cambios de artrosis.
+La rizartrosis es la **artrosis de la articulación de la base del pulgar**. También se denomina artrosis de la articulación trapeciometacarpiana o trapeziometacarpiana: une el extremo superior del primer metacarpiano —el hueso largo que continúa el pulgar— con el trapecio, uno de los huesos de la muñeca.
+
+Es una articulación de forma irregular que permite al pulgar girar, separarse de la palma y oponerse a los dedos. Gracias a ella podemos sujetar objetos y hacer pinza. En la rizartrosis se produce una degeneración progresiva del cartílago articular y pueden aparecer cambios como estrechamiento del espacio articular, osteofitos o deformidad. Aunque la causa exacta no siempre está clara, los factores de riesgo incluyen la edad, la mayor carga manual, determinadas características anatómicas y los antecedentes de traumatismo o de artrosis en la familia.
 
 ### ¿Qué síntomas puede dar?
 

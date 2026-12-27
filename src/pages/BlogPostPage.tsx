@@ -147,7 +147,7 @@ function BlogPostPage() {
           <div className="mb-10 text-center">
             <Text variant="eyebrow">Sigue leyendo</Text>
             <Heading as="h2" size="2xl" className="mt-3">
-              Artículos relacionados
+              Otros artículos
             </Heading>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

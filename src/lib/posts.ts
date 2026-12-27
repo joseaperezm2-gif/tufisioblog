@@ -130,7 +130,9 @@ export function getRelatedPosts(
   category: BlogCategory,
   limit = 3,
 ): BlogPost[] {
-  return getAllPosts()
-    .filter((post) => post.slug !== currentSlug && post.category === category)
-    .slice(0, limit);
+  const posts = getAllPosts().filter((post) => post.slug !== currentSlug);
+  const sameCategory = posts.filter((post) => post.category === category);
+  const otherPosts = posts.filter((post) => post.category !== category);
+
+  return [...sameCategory, ...otherPosts].slice(0, limit);
 }
