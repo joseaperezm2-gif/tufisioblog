@@ -1,0 +1,58 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Dependencias
+node_modules
+dist
+dist-ssr
+*.local
+
+# Tests / coverage
+coverage
+
+# Builds
+build
+out
+
+# Misc
+.cache
+.parcel-cache
+.turbo
+.vercel
+.netlify
+
+# TS
+*.tsbuildinfo
+
+# Archivos temporales de Windows
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Mantener ejemplo
+!.env.example
+
+# Downloads temporales (no se versionan)
+downloads/
+.vite/

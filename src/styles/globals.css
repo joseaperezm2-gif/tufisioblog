@@ -1,0 +1,635 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   DESIGN TOKENS — "Sanidad moderna"
+   ----------------------------------------------------------------------
+   PALETA ACTIVA: Turquesa + Navy + Coral
+   Para cambiar la paleta de toda la web, edita SOLO los valores RGB de
+   este bloque (y su espejo en [data-theme='dark']). No toques componentes.
+   Paletas alternativas listas para usar al final del archivo.
+   ===================================================================== */
+:root {
+  /* Superficies */
+  --color-bg: 244 248 250; /* #F4F8FA — helado azulado muy sutil */
+  --color-surface: 233 241 245; /* #E9F1F5 — tinte turquesa suave */
+  --color-card: 255 255 255; /* #FFFFFF — tarjetas */
+
+  /* Texto */
+  --color-ink: 11 35 48; /* #0B2330 — navy profundo */
+  --color-muted: 71 93 106; /* #475D6A — texto secundario */
+
+  /* Marca */
+  --color-primary: 13 148 136; /* #0D9488 — turquesa vibrante */
+  --color-primary-strong: 15 79 94; /* #0F4F5E — petróleo (hover) */
+  --color-accent: 255 107 74; /* #FF6B4A — coral vivo */
+  --color-accent-strong: 229 90 57; /* #E55A39 — coral profundo */
+  --color-on-primary: 255 255 255; /* #FFFFFF — texto sobre turquesa */
+
+  /* Líneas */
+  --color-line: 216 230 236; /* #D8E6EC */
+  --color-line-strong: 189 211 219; /* #BDD3DB */
+
+  /* Footer (navy profundo en ambos temas) */
+  --color-footer-bg: 11 35 48; /* #0B2330 */
+  --color-footer-ink: 234 242 245; /* #EAF2F5 */
+
+  /* Tipografía */
+  --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Espaciado / layout */
+  --container-max: 1300px;
+  --section-y: 5rem;
+  --section-y-lg: 7rem;
+
+  /* Sombras (tintadas con navy, nunca negro puro) */
+  --shadow-soft: 0 2px 8px rgba(11, 35, 48, 0.06);
+  --shadow-card: 0 6px 20px rgba(11, 35, 48, 0.09);
+  --shadow-card-hover: 0 14px 36px rgba(11, 35, 48, 0.14);
+
+  /* Gradientes */
+  --gradient-hero: radial-gradient(
+    ellipse 85% 65% at 75% -10%,
+    rgba(13, 148, 136, 0.14) 0%,
+    rgba(244, 248, 250, 0) 60%
+  );
+  --gradient-primary: linear-gradient(135deg, #0D9488 0%, #0F4F5E 100%);
+  --gradient-accent: linear-gradient(135deg, #FF6B4A 0%, #E55A39 100%);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  /* Superficies */
+  --color-bg: 11 22 28; /* #0B161C — carbón azulado */
+  --color-surface: 17 32 40; /* #112028 */
+  --color-card: 22 40 50; /* #162832 */
+
+  /* Texto */
+  --color-ink: 234 242 245; /* #EAF2F5 */
+  --color-muted: 143 166 176; /* #8FA6B0 */
+
+  /* Marca (en oscuro, los colores se aclaran para contrastar) */
+  --color-primary: 45 212 191; /* #2DD4BF — menta brillante */
+  --color-primary-strong: 94 234 212; /* #5EEAD4 */
+  --color-accent: 255 133 102; /* #FF8566 — coral suave */
+  --color-accent-strong: 255 154 128; /* #FF9A80 */
+  --color-on-primary: 6 38 36; /* #062624 — texto sobre menta */
+
+  /* Líneas */
+  --color-line: 35 57 68; /* #233944 */
+  --color-line-strong: 51 79 92; /* #334F5C */
+
+  /* Footer */
+  --color-footer-bg: 6 18 24; /* #061218 */
+  --color-footer-ink: 234 242 245; /* #EAF2F5 */
+
+  /* Sombras */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.5);
+
+  /* Gradientes */
+  --gradient-hero: radial-gradient(
+    ellipse 85% 65% at 75% -10%,
+    rgba(45, 212, 191, 0.1) 0%,
+    rgba(11, 22, 28, 0) 60%
+  );
+  --gradient-primary: linear-gradient(135deg, #17B8A6 0%, #2DD4BF 100%);
+  --gradient-accent: linear-gradient(135deg, #FF8566 0%, #FF6B4A 100%);
+
+  color-scheme: dark;
+}
+
+/* ---------- Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: rgb(var(--color-ink));
+  background-color: rgb(var(--color-bg));
+  line-height: 1.7;
+  font-size: 1rem;
+  overflow-wrap: break-word;
+  font-feature-settings: 'kern', 'liga';
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  transition: color 0.2s ease;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 0;
+  color: rgb(var(--color-ink));
+  overflow-wrap: break-word;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+::selection {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-on-primary));
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-on-primary));
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+   MARKDOWN — estilos de artículo
+   ===================================================================== */
+.markdown-body {
+  color: rgb(var(--color-ink));
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.markdown-body > * + * {
+  margin-top: 1.35rem;
+}
+
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: rgb(var(--color-ink));
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.25;
+  scroll-margin-top: 7rem;
+}
+
+.markdown-body h2 {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgb(var(--color-line));
+}
+
+.markdown-body h3 {
+  font-size: 1.3rem;
+}
+
+.markdown-body h4 {
+  font-size: 1.1rem;
+}
+
+.markdown-body p {
+  margin-bottom: 1.1rem;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  list-style: revert;
+}
+
+.markdown-body li + li {
+  margin-top: 0.5rem;
+}
+
+.markdown-body li::marker {
+  color: rgb(var(--color-primary));
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  list-style: revert;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+}
+
+.markdown-body li + li {
+  margin-top: 0.5rem;
+}
+
+.markdown-body a {
+  color: rgb(var(--color-primary));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--color-primary) / 0.4);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.markdown-body a:hover {
+  text-decoration-color: rgb(var(--color-primary));
+}
+
+.markdown-body strong {
+  font-weight: 700;
+  color: rgb(var(--color-ink));
+}
+
+/* Imágenes y figuras dentro del artículo */
+.markdown-body img {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--color-line));
+  box-shadow: var(--shadow-soft);
+  margin: 1.5rem auto;
+}
+
+.markdown-body figure {
+  margin: 1.5rem 0;
+}
+
+.markdown-body figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: rgb(var(--color-muted));
+}
+
+/* Tablas */
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--color-line));
+  font-size: 0.95rem;
+}
+
+.markdown-body thead {
+  background-color: rgb(var(--color-surface));
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgb(var(--color-line));
+}
+
+.markdown-body tbody tr:last-child th,
+.markdown-body tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown-body tbody tr:hover {
+  background-color: rgb(var(--color-surface));
+}
+
+/* Citas destacadas */
+.markdown-body blockquote {
+  position: relative;
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid rgb(var(--color-primary));
+  border-radius: 0 0.75rem 0.75rem 0;
+  background-color: rgb(var(--color-surface));
+  font-size: 1.1em;
+  line-height: 1.65;
+  color: rgb(var(--color-ink));
+}
+
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body code {
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-primary));
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.markdown-body pre {
+  background-color: #0B2330;
+  color: #EAF2F5;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.markdown-body pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.markdown-body hr {
+  border: 0;
+  height: 1px;
+  background: rgb(var(--color-line));
+  margin: 2.5rem 0;
+}
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Acento decorativo */
+.decorator-line {
+  display: inline-block;
+  width: 2.5rem;
+  height: 0.15rem;
+  background-color: rgb(var(--color-accent));
+  border-radius: 9999px;
+  vertical-align: middle;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in-up-1 {
+  opacity: 0;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+
+.animate-fade-in-up-2 {
+  opacity: 0;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+.animate-fade-in-up-3 {
+  opacity: 0;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+.animate-fade-in-up-4 {
+  opacity: 0;
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.5s ease-in-out infinite;
+}
+
+/* Subrayado animado de enlaces */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Margen de scroll para el header sticky */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* =====================================================================
+   PALETAS ALTERNATIVAS — listas para activar
+   ----------------------------------------------------------------------
+   Para usar una, sustituye los valores RGB de :root y [data-theme='dark']
+   arriba por los de la paleta elegida (mismos nombres de variable).
+   Verifica siempre contraste WCAG AA en https://webaim.org/resources/contrastchecker/
+
+   --- PALETA B: "Pino + Terracota + Papel" (editorial premium) ---
+   :root
+     --color-bg: 250 247 242        #FAF7F2
+     --color-surface: 242 238 229   #F2EEE5
+     --color-card: 255 255 255      #FFFFFF
+     --color-ink: 29 38 34          #1D2622
+     --color-muted: 92 102 96       #5C6660
+     --color-primary: 22 68 47      #16442F
+     --color-primary-strong: 14 51 34 #0E3322
+     --color-accent: 177 74 31      #B14A1F
+     --color-accent-strong: 145 55 15 #91370F
+     --color-on-primary: 247 243 234 #F7F3EA
+     --color-line: 227 220 208      #E3DCD0
+     --color-line-strong: 208 199 182 #D0C7B6
+     --color-footer-bg: 14 51 34    #0E3322
+     --color-footer-ink: 237 232 221 #EDE8DD
+   [data-theme='dark']
+     --color-bg: 19 24 21           #131815
+     --color-surface: 27 33 29      #1B211D
+     --color-card: 32 39 35         #202723
+     --color-ink: 236 231 220       #ECE7DC
+     --color-muted: 157 165 157     #9DA59D
+     --color-primary: 147 191 161   #93BFA1
+     --color-primary-strong: 176 210 186 #B0D2BA
+     --color-accent: 222 132 85     #DE8455
+     --color-accent-strong: 233 160 118 #E9A076
+     --color-on-primary: 16 35 26   #10231A
+     --color-line: 46 54 47         #2E362F
+     --color-line-strong: 62 72 63  #3E483F
+     --color-footer-bg: 10 14 12    #0A0E0C
+     --color-footer-ink: 237 232 221 #EDE8DD
+
+   --- PALETA C: "Índigo + Ámbar" (tecnológica y enérgica) ---
+   :root
+     --color-bg: 247 248 252        #F7F8FC
+     --color-surface: 237 240 248   #EDF0F8
+     --color-card: 255 255 255      #FFFFFF
+     --color-ink: 20 24 44          #14182C
+     --color-muted: 82 90 116       #525A74
+     --color-primary: 67 56 202     #4338CA  (índigo)
+     --color-primary-strong: 55 48 163 #3730A3
+     --color-accent: 245 158 11     #F59E0B  (ámbar)
+     --color-accent-strong: 217 119 6 #D97706
+     --color-on-primary: 255 255 255 #FFFFFF
+     --color-line: 220 224 236      #DCE0EC
+     --color-line-strong: 197 203 224 #C5CBE0
+     --color-footer-bg: 20 24 44    #14182C
+     --color-footer-ink: 233 236 248 #E9ECF8
+   [data-theme='dark']
+     --color-bg: 13 16 30           #0D101E
+     --color-surface: 19 23 41      #131729
+     --color-card: 25 30 52         #191E34
+     --color-ink: 233 236 248       #E9ECF8
+     --color-muted: 148 156 186     #949CBA
+     --color-primary: 139 130 240   #8B82F0
+     --color-primary-strong: 165 158 245 #A59EF5
+     --color-accent: 251 191 36     #FBBF24
+     --color-accent-strong: 252 211 77 #FCD34D
+     --color-on-primary: 20 16 60   #14103C
+     --color-line: 42 49 82         #2A3152
+     --color-line-strong: 60 68 108 #3C446C
+     --color-footer-bg: 9 11 22     #090B16
+     --color-footer-ink: 233 236 248 #E9ECF8
+   ===================================================================== */
