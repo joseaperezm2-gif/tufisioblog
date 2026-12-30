@@ -74,6 +74,7 @@ function BlogPostPage() {
       <SEO
         title={post.title}
         description={post.excerpt}
+        image={post.image}
         type="article"
         breadcrumbs={[
           { name: 'Inicio', url: siteConfig.url },
