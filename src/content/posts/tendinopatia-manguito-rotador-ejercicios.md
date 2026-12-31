@@ -2,8 +2,8 @@
 slug: "tendinopatia-manguito-rotador-ejercicios"
 title: "Tendinitis del manguito rotador: qué es y ejercicios para mejorarla"
 excerpt: "Descubre qué es la tendinopatía del manguito rotador, qué músculos forman el hombro y cómo adaptar ejercicios con ejemplos en vídeo."
-image: /images/blog/Tendinitis-manguito-rotador.webp
-ogImage: https://tufisioblog.com/images/blog/Tendinitis-manguito-rotador.webp
+image: /images/blog/tendinitis-manguito-rotador.webp
+ogImage: https://tufisioblog.com/images/blog/tendinitis-manguito-rotador.webp
 date: "2026-11-19"
 updatedDate: "2026-11-19"
 category: Hombro

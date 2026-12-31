@@ -2,8 +2,8 @@
 slug: "dolor-de-cadera"
 title: "Dolor de cadera: causas más frecuentes y cuándo consultar"
 excerpt: "Conoce las causas habituales del dolor de cadera, qué puede orientar según la zona y qué señales requieren una valoración médica."
-image: /images/blog/Dolor%20de%20cadera.webp
-ogImage: https://tufisioblog.com/images/blog/Dolor%20de%20cadera.webp
+image: /images/blog/dolor%20de%20cadera.webp
+ogImage: https://tufisioblog.com/images/blog/dolor%20de%20cadera.webp
 date: "2026-10-23"
 updatedDate: "2026-10-23"
 category: Cadera

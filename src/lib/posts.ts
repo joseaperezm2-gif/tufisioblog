@@ -2,12 +2,15 @@ import { marked } from 'marked';
 import { parseFrontmatter } from './frontmatter';
 
 export const BLOG_CATEGORIES = [
-  'Dolor',
+  'Cuello',
+  'Espalda',
+  'Hombro',
+  'Muñeca y codo',
+  'Cadera',
+  'Rodilla',
+  'Tobillo',
+  'Aparatología',
   'Ejercicio terapéutico',
-  'Lesiones y recuperación',
-  'Post-operatorio',
-  'Fisioterapia deportiva',
-  'Salud y bienestar',
 ] as const;
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
@@ -19,8 +22,10 @@ export interface BlogPost {
   image: string;
   date: string;
   updatedDate: string;
+  publishAt?: string;
   category: BlogCategory;
   featured: boolean;
+  teaser: boolean;
   readTime: number;
   author: string;
   authorTitle: string;
@@ -44,7 +49,9 @@ function slugify(text: string): string {
     .replace(/^-|-$/g, '');
 }
 
-function injectHeadingIds(body: string): { body: string; headings: { id: string; text: string }[] } {
+export function injectHeadingIds(
+  body: string,
+): { body: string; headings: { id: string; text: string }[] } {
   const headings: { id: string; text: string }[] = [];
   let counter = 0;
   const used = new Set<string>();
@@ -79,8 +86,10 @@ function parsePost(raw: string): BlogPost {
     image: data.image,
     date: data.date,
     updatedDate: data.updatedDate || data.date,
+    publishAt: data.publishAt,
     category: data.category,
     featured: data.featured ?? false,
+    teaser: data.teaser ?? false,
     readTime: data.readTime ?? 5,
     author: data.author,
     authorTitle: data.authorTitle,
