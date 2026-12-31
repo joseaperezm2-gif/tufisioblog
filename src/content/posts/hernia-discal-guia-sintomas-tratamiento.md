@@ -8,7 +8,7 @@ date: "2026-11-08T10:00:00+01:00"
 updatedDate: "2026-11-08T10:00:00+01:00"
 category: Espalda
 featured: false
-teaser: true
+teaser: false
 readTime: 11
 author: "José Antonio Pérez Marco"
 authorTitle: "Fisioterapeuta colegiado"
